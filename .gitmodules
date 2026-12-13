@@ -1,0 +1,4 @@
+[submodule "fork/PathOfBuilding-PoE2"]
+	path = fork/PathOfBuilding-PoE2
+	url = https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git
+	branch = dev

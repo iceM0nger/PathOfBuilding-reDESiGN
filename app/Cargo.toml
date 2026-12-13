@@ -1,0 +1,18 @@
+[package]
+name = "pob-redesign"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+adw = { version = "0.9", package = "libadwaita", features = ["v1_5"] }
+gtk = { version = "0.11", package = "gtk4", features = ["v4_14"] }
+image-webp = "0.2.5"
+mlua = { version = "0.12.3", features = ["luajit", "vendored"] }
+
+# Light optimisation keeps debug builds responsive (path finding, image work).
+[profile.dev]
+opt-level = 1
+
+# Decoding the tree's WebP sprite sheets is slow without optimisation.
+[profile.dev.package.image-webp]
+opt-level = 3

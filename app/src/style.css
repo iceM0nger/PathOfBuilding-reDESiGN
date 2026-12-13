@@ -1,0 +1,30 @@
+/* Base styles for PoB reDESiGN. Window opacity is generated in appearance.rs. */
+
+.build-card {
+  padding: 6px 2px;
+}
+
+.build-class {
+  font-weight: 600;
+}
+
+.snippet {
+  font-family: monospace;
+  padding: 12px;
+  border-radius: 9px;
+  background-color: alpha(currentColor, 0.06);
+}
+
+.preview-badge {
+  font-size: 0.8em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  color: @accent_fg_color;
+  background-color: @accent_bg_color;
+}
+
+.opacity-scale value {
+  min-width: 3.2em;
+  margin-left: 14px;
+}
