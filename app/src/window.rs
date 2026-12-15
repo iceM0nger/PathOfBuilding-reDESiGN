@@ -196,7 +196,7 @@ fn add_actions(
 
     let about = gio::ActionEntry::builder("about")
         .activate(|window: &adw::ApplicationWindow, _, _| {
-            adw::AboutDialog::builder()
+            let about = adw::AboutDialog::builder()
                 .application_name(APP_NAME)
                 .application_icon(crate::APP_ID)
                 .version(env!("CARGO_PKG_VERSION"))
@@ -205,10 +205,26 @@ fn add_actions(
                      built with GTK4 and libadwaita.\n\nThe calculation engine and \
                      game data come from the Path of Building Community.",
                 )
-                .website("https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2")
+                .developer_name("iceM0nger & Claude")
+                .developers(["iceM0nger https://github.com/iceM0nger", "Claude (Anthropic)"])
+                .designers(["iceM0nger", "Claude (Anthropic)"])
+                .website("https://github.com/iceM0nger/PathOfBuilding-reDESiGN")
+                .issue_url("https://github.com/iceM0nger/PathOfBuilding-reDESiGN/issues")
+                .copyright("© 2026 iceM0nger and Claude")
                 .license_type(gtk::License::MitX11)
-                .build()
-                .present(Some(window));
+                .build();
+            about.add_acknowledgement_section(
+                Some("Calculation engine and game data"),
+                &["Path of Building Community https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"],
+            );
+            about.add_legal_section(
+                "Path of Exile",
+                Some("© Grinding Gear Games"),
+                gtk::License::Custom,
+                Some("Path of Exile art and assets belong to Grinding Gear Games. \
+                      This project isn't affiliated with or endorsed by Grinding Gear Games."),
+            );
+            about.present(Some(window));
         })
         .build();
 

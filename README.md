@@ -159,10 +159,21 @@ step:
    the version, updates the badge above, then commits and tags `vX.Y.Z`.
 3. Push with `git push --follow-tags`.
 
-## Credits
+## Authors
 
-- The calculation engine and game data come from the
-  [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2).
+Path of Building reDESiGN is made by **[iceM0nger](https://github.com/iceM0nger)**
+together with **Claude** (Anthropic). The app's design, code, icon and artwork
+are our own work.
+
+## Thanks
+
+- Thanks to the **[Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)**
+  for the calculation engine and game data this app is built on. They're used
+  unchanged, as a git submodule, under their own MIT license.
 - Path of Exile, its art and its assets belong to
   [Grinding Gear Games](https://www.grindinggear.com/). This project isn't
   affiliated with or endorsed by Grinding Gear Games.
+
+## License
+
+[MIT](LICENSE) © 2026 iceM0nger and Claude

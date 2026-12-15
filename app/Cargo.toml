@@ -2,6 +2,10 @@
 name = "pob-redesign"
 version = "0.1.0"
 edition = "2024"
+authors = ["iceM0nger", "Claude (Anthropic)"]
+description = "Native GTK4 + libadwaita build planner for Path of Exile 2 on Linux"
+license = "MIT"
+repository = "https://github.com/iceM0nger/PathOfBuilding-reDESiGN"
 
 [dependencies]
 adw = { version = "0.9", package = "libadwaita", features = ["v1_5"] }

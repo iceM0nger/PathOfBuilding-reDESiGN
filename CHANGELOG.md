@@ -17,6 +17,10 @@ matches `version` in `app/Cargo.toml`.
 - FEATURES.md: every feature with its status and the release that brought it.
 - `scripts/release.sh`: sets the version, dates the changelog, stamps new
   features and tags the release in one step.
+- MIT LICENSE. The project is by iceM0nger and Claude; Path of Building's
+  engine and data keep their own license.
+- About dialog: authors, a link to this project's repository, an issue link,
+  and acknowledgements for the Path of Building Community.
 
 ## 0.1.0 - 2026-12-14
 
