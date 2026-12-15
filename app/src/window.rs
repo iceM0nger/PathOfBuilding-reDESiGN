@@ -198,7 +198,7 @@ fn add_actions(
         .activate(|window: &adw::ApplicationWindow, _, _| {
             adw::AboutDialog::builder()
                 .application_name(APP_NAME)
-                .application_icon("applications-games-symbolic")
+                .application_icon(crate::APP_ID)
                 .version(env!("CARGO_PKG_VERSION"))
                 .comments(
                     "A Linux redesign of Path of Building for Path of Exile 2, \

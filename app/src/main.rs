@@ -26,6 +26,13 @@ fn main() -> glib::ExitCode {
         // The redesign is dark by default, whatever the desktop's preference.
         adw::StyleManager::default().set_color_scheme(adw::ColorScheme::ForceDark);
         appearance::load_base_css();
+        // The app icon, also found when running from the source tree
+        // (installed copies live in the system icon theme).
+        if let Some(display) = gtk::gdk::Display::default() {
+            gtk::IconTheme::for_display(&display)
+                .add_search_path(concat!(env!("CARGO_MANIFEST_DIR"), "/data/icons"));
+        }
+        gtk::Window::set_default_icon_name(APP_ID);
     });
     app.connect_activate(window::build);
     app.run()

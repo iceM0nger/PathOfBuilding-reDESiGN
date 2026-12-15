@@ -296,6 +296,10 @@ fn page(tree: Rc<data::Tree>, settings: &Settings) -> (gtk::Widget, TreeView) {
     #[cfg(debug_assertions)]
     if let Ok(script) = std::env::var("POB_DEBUG_TREE") {
         view.debug_script(&script);
+        // Show a scripted search in the search box too.
+        if let Some(query) = script.split(';').find_map(|p| p.strip_prefix("search=")) {
+            search.set_text(query);
+        }
     }
     #[cfg(debug_assertions)]
     if std::env::var("POB_DEBUG_BENCH").is_ok() {
@@ -319,18 +323,25 @@ fn page(tree: Rc<data::Tree>, settings: &Settings) -> (gtk::Widget, TreeView) {
                         eprintln!("debug: class menu not open");
                         return;
                     };
-                    let paintable = gtk::WidgetPaintable::new(Some(&popover));
-                    let (w, h) = (popover.width() as f64, popover.height() as f64);
+                    // The window with the menu drawn where it opened.
+                    let Some(window) = view.root().and_downcast::<gtk::Window>() else { return };
+                    let (ww, wh) = (window.width() as f64, window.height() as f64);
+                    let (pw, ph) = (popover.width() as f64, popover.height() as f64);
+                    let anchor = popover.pointing_to().1;
+                    let at = view
+                        .compute_point(&window, &gtk::graphene::Point::new(
+                            (anchor.x() + anchor.width() / 2) as f32,
+                            (anchor.y() + anchor.height()) as f32,
+                        ))
+                        .unwrap_or_else(|| gtk::graphene::Point::new(0.0, 0.0));
                     let snapshot = gtk::Snapshot::new();
-                    snapshot.append_color(
-                        &gtk::gdk::RGBA::new(0.05, 0.06, 0.09, 1.0),
-                        &gtk::graphene::Rect::new(0.0, 0.0, w as f32, h as f32),
-                    );
-                    paintable.snapshot(&snapshot, w, h);
-                    if let (Some(node), Some(renderer)) = (snapshot.to_node(), popover.renderer()) {
+                    gtk::WidgetPaintable::new(Some(&window)).snapshot(&snapshot, ww, wh);
+                    snapshot.translate(&gtk::graphene::Point::new(at.x() - (pw / 2.0) as f32, at.y()));
+                    gtk::WidgetPaintable::new(Some(&popover)).snapshot(&snapshot, pw, ph);
+                    if let (Some(node), Some(renderer)) = (snapshot.to_node(), window.renderer()) {
                         let path = out.replace(".png", "-menu.png");
                         let _ = renderer.render_texture(&node, None).save_to_png(&path);
-                        eprintln!("menu saved to {path} ({w}x{h})");
+                        eprintln!("menu saved to {path}");
                     }
                     // Then press the entry named in POB_DEBUG_CLASS_PICK.
                     if let Ok(pick) = std::env::var("POB_DEBUG_CLASS_PICK") {

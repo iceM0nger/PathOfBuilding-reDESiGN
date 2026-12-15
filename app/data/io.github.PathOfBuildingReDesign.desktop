@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Path of Building reDESiGN
+GenericName=Build Planner
+Comment=Plan Path of Exile 2 builds: passive tree, skills, items and calculations
+Exec=pob-redesign
+Icon=io.github.PathOfBuildingReDesign
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=PoE;PoE2;Path of Exile;Path of Building;PoB;build;planner;passive tree;
+StartupNotify=true
+StartupWMClass=io.github.PathOfBuildingReDesign
+SingleMainWindow=true

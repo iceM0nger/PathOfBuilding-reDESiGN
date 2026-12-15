@@ -8,6 +8,16 @@ matches `version` in `app/Cargo.toml`.
 
 ## Unreleased
 
+### Added
+
+- App icon, desktop launcher entry (`io.github.PathOfBuildingReDesign.desktop`)
+  and `scripts/install.sh` for a per-user install and uninstall.
+- The window and About dialog use the new app icon.
+- New README with banner, screenshots and feature overview.
+- FEATURES.md: every feature with its status and the release that brought it.
+- `scripts/release.sh`: sets the version, dates the changelog, stamps new
+  features and tags the release in one step.
+
 ## 0.1.0 - 2026-12-14
 
 First working version of the GTK4 + libadwaita front end for Path of Building
