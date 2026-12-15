@@ -94,11 +94,11 @@ Then clone the repository with its submodule (the Path of Building engine and
 data) and install:
 
 ```bash
-git clone --recurse-submodules <repository-url> PathOfBuilding_reDESiGN
+git clone --recurse-submodules https://github.com/iceM0nger/PathOfBuilding-reDESiGN.git
 ```
 
 ```bash
-cd PathOfBuilding_reDESiGN && scripts/install.sh
+cd PathOfBuilding-reDESiGN && scripts/install.sh
 ```
 
 This builds a release binary and installs it, the launcher entry and the
